@@ -32,7 +32,7 @@ export function SkillsSection() {
             return (
               <motion.div key={category.id} variants={staggerItemVariants}>
                 <SpotlightCard className="h-full">
-                  <div className="mb-6 flex items-start gap-3.5">
+                  <div className="mb-5 flex items-start gap-3.5">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-cyan-500/20 bg-cyan-500/10 text-cyan-600 dark:border-cyan-400/25 dark:bg-cyan-400/10 dark:text-cyan-300">
                       <Icon className="h-5 w-5" />
                     </div>
@@ -46,38 +46,21 @@ export function SkillsSection() {
                     </div>
                   </div>
 
-                  <div className="space-y-4">
-                    {category.skills.map((skill, idx) => (
-                      <div key={skill.name}>
-                        <div className="mb-1.5 flex items-baseline justify-between gap-2">
-                          <div>
-                            <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
-                              {skill.name}
-                            </span>
-                            <span className="ml-2 hidden text-xs text-zinc-500 sm:inline dark:text-zinc-400">
-                              · {skill.tagline}
-                            </span>
-                          </div>
-                          <span className="font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400">
-                            {skill.level}%
-                          </span>
-                        </div>
-                        <div className="h-2 overflow-hidden rounded-full bg-zinc-200/80 dark:bg-zinc-800/90">
-                          <motion.div
-                            initial={{ width: 0 }}
-                            whileInView={{ width: `${skill.level}%` }}
-                            viewport={{ once: true, amount: 0.4 }}
-                            transition={{
-                              duration: 0.85,
-                              delay: 0.1 + idx * 0.06,
-                              ease: [0.22, 1, 0.36, 1],
-                            }}
-                            className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400"
-                          />
-                        </div>
-                      </div>
+                  <ul className="space-y-3">
+                    {category.skills.map((skill) => (
+                      <li
+                        key={skill.name}
+                        className="flex flex-col justify-between gap-1 rounded-xl border border-zinc-200/70 bg-zinc-50/70 px-3.5 py-2.5 sm:flex-row sm:items-center dark:border-zinc-800/80 dark:bg-zinc-950/50"
+                      >
+                        <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                          {skill.name}
+                        </span>
+                        <span className="font-mono text-xs text-zinc-600 dark:text-zinc-400">
+                          {skill.tagline}
+                        </span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </SpotlightCard>
               </motion.div>
             );
@@ -85,10 +68,10 @@ export function SkillsSection() {
         </StaggerGrid>
 
         {/* Core Technologies Tag Strip */}
-        <Reveal delay={0.15} className="mt-10">
+        <Reveal delay={0.12} className="mt-10">
           <div className="rounded-2xl border border-zinc-200/80 bg-white/70 p-5 backdrop-blur-sm dark:border-zinc-800/80 dark:bg-zinc-900/50">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <span className="font-mono text-xs font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+              <span className="shrink-0 font-mono text-xs font-semibold tracking-wider text-zinc-600 uppercase dark:text-zinc-400">
                 Core Ecosystem
               </span>
               <div className="flex flex-wrap gap-2">

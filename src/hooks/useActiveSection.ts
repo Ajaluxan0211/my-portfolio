@@ -7,6 +7,7 @@ const SECTION_IDS: NavSectionId[] = [
   'skills',
   'projects',
   'education',
+  'interests',
   'contact',
 ];
 

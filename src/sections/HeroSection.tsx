@@ -73,9 +73,9 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-3 text-base font-semibold tracking-wide text-slate-600 sm:text-lg dark:text-sky-200/80"
+              className="mt-3 text-base font-semibold tracking-wide text-slate-700 sm:text-lg dark:text-sky-200/90"
             >
-              {profile.role} · 3rd-Year IT Student
+              Information Systems &amp; Software Engineering Undergraduate
             </motion.p>
 
             <motion.p
@@ -84,8 +84,7 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
               transition={{ duration: 0.5, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
               className="mt-4 max-w-md text-sm leading-relaxed text-slate-600 sm:text-base dark:text-zinc-400"
             >
-              Computing undergraduate at Sabaragamuwa University building
-              responsive React, TypeScript, and full-stack web applications.
+              {profile.subheadline}
             </motion.p>
 
             {/* Square tactile social buttons matching the reference */}
@@ -171,7 +170,11 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
               <div className="relative overflow-hidden rounded-[1.75rem] border border-white/15 bg-[#0B0E17] shadow-[0_28px_70px_-15px_rgba(2,6,23,0.75)]">
                 <img
                   src={profileImg}
-                  alt={`${profile.name} — ${profile.role}`}
+                  alt={`${profile.fullName} — Information Systems and Software Engineering undergraduate`}
+                  width={410}
+                  height={512}
+                  decoding="async"
+                  fetchPriority="high"
                   className="aspect-[4/5] w-full object-cover object-[center_20%] transition-transform duration-700 hover:scale-[1.02]"
                 />
 
@@ -182,17 +185,17 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
                 />
 
                 {/* Subtle glass metric overlay at the bottom edge */}
-                <div className="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-xl border border-white/12 bg-zinc-950/75 px-4 py-2.5 backdrop-blur-md">
+                <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-2 rounded-xl border border-white/12 bg-zinc-950/75 px-4 py-2.5 backdrop-blur-md">
                   <div>
                     <p className="font-display text-xs font-semibold text-white">
                       {profile.fullName}
                     </p>
                     <p className="font-mono text-[11px] text-sky-300/90">
-                      React · TypeScript · Node.js
+                      Software Eng. · Cyber Security
                     </p>
                   </div>
-                  <span className="rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-300">
-                    3rd Year IT
+                  <span className="shrink-0 rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-300">
+                    SUSL
                   </span>
                 </div>
               </div>

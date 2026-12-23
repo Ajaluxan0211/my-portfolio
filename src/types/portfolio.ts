@@ -4,6 +4,7 @@ export type NavSectionId =
   | 'skills'
   | 'projects'
   | 'education'
+  | 'interests'
   | 'contact';
 
 export type AppView = 'portfolio' | 'resume';
@@ -20,11 +21,6 @@ export interface SocialLink {
   handle: string;
 }
 
-export interface HeroStat {
-  value: string;
-  label: string;
-}
-
 export interface HighlightPillar {
   title: string;
   description: string;
@@ -33,7 +29,6 @@ export interface HighlightPillar {
 
 export interface SkillItem {
   name: string;
-  level: number; // 0 - 100
   tagline: string;
 }
 
@@ -45,19 +40,26 @@ export interface SkillCategory {
   skills: SkillItem[];
 }
 
-export type ProjectCategory = 'All' | 'Frontend' | 'Web App' | 'Mobile';
+export type ProjectCategory =
+  | 'All'
+  | 'Full-Stack'
+  | 'Frontend'
+  | 'Mobile'
+  | 'In Progress';
+
+export type ProjectStatus = 'Completed' | 'Group Project' | 'In Progress';
 
 export interface ProjectItem {
   id: string;
   title: string;
   subtitle: string;
   role: string;
+  status: ProjectStatus;
   category: Exclude<ProjectCategory, 'All'>;
   description: string;
   longDescription: string;
   highlights: string[];
   techStack: string[];
-  metrics: string;
   year: string;
   featured?: boolean;
   liveUrl?: string;
@@ -84,6 +86,15 @@ export interface CertificationItem {
   credentialId?: string;
 }
 
+export interface CareerInterestItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  focusAreas: string[];
+  icon: 'code' | 'shield' | 'globe' | 'cpu';
+}
+
 export interface ResumeSkillGroup {
   label: string;
   items: string[];
@@ -108,11 +119,6 @@ export interface PortfolioData {
     headline: string;
     subheadline: string;
     socials: SocialLink[];
-    stats: HeroStat[];
-    codeSnippet: {
-      filename: string;
-      lines: string[];
-    };
   };
   about: {
     eyebrow: string;
@@ -140,6 +146,12 @@ export interface PortfolioData {
     subtitle: string;
     items: EducationItem[];
     certifications: CertificationItem[];
+  };
+  interests: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    items: CareerInterestItem[];
   };
   resume: {
     summary: string[];

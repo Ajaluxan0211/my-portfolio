@@ -1,14 +1,12 @@
 import { useState, type FormEvent } from 'react';
-import { motion } from 'framer-motion';
 import {
   Check,
   Clock,
   Copy,
+  ExternalLink,
   Mail,
   MapPin,
   Phone,
-  Send,
-  Sparkles,
 } from 'lucide-react';
 import { PORTFOLIO_DATA } from '@/data/portfolio';
 import { Reveal } from '@/components/motion/Reveal';
@@ -17,25 +15,22 @@ import { Button } from '@/components/ui/Button';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
 
-interface FormState {
+interface ComposeState {
   name: string;
-  email: string;
   subject: string;
   message: string;
 }
 
-const INITIAL_FORM: FormState = {
+const INITIAL_COMPOSE: ComposeState = {
   name: '',
-  email: '',
   subject: '',
   message: '',
 };
 
 export function ContactSection() {
   const { contact, profile } = PORTFOLIO_DATA;
-  const [form, setForm] = useState<FormState>(INITIAL_FORM);
+  const [compose, setCompose] = useState<ComposeState>(INITIAL_COMPOSE);
   const [copied, setCopied] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
 
   const handleCopyEmail = async () => {
     try {
@@ -47,11 +42,22 @@ export function ContactSection() {
     }
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleComposeEmail = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
-    setForm(INITIAL_FORM);
-    window.setTimeout(() => setSubmitted(false), 4500);
+    const subjectText = compose.subject.trim() || 'Portfolio Inquiry';
+    const bodyLines = [
+      compose.message.trim(),
+      '',
+      compose.name.trim() ? `— ${compose.name.trim()}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    const mailtoUrl = `mailto:${profile.email}?subject=${encodeURIComponent(
+      subjectText
+    )}&body=${encodeURIComponent(bodyLines)}`;
+
+    window.location.href = mailtoUrl;
   };
 
   return (
@@ -73,17 +79,20 @@ export function ContactSection() {
               </div>
 
               <h3 className="mt-3 text-xl font-bold text-zinc-900 dark:text-zinc-50">
-                Direct Email
+                Direct Contact
               </h3>
               <p className="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400">
-                Prefer a quick note or calendar invite? Copy my address or reach
-                out directly.
+                Copy my email address or reach out directly via email, GitHub,
+                or LinkedIn.
               </p>
 
               <div className="mt-5 flex items-center justify-between gap-2 rounded-xl border border-zinc-200/80 bg-zinc-50/90 px-3.5 py-2.5 dark:border-zinc-800 dark:bg-zinc-950/70">
-                <span className="truncate font-mono text-xs font-medium text-zinc-800 sm:text-sm dark:text-zinc-200">
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="truncate font-mono text-xs font-medium text-zinc-800 hover:text-indigo-600 sm:text-sm dark:text-zinc-200 dark:hover:text-indigo-300"
+                >
                   {profile.email}
-                </span>
+                </a>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
@@ -129,7 +138,7 @@ export function ContactSection() {
                         <Icon className="h-4 w-4 text-indigo-500 dark:text-indigo-400" />
                         {social.label}
                       </span>
-                      <span className="truncate text-right font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                      <span className="truncate text-right font-mono text-xs text-zinc-600 dark:text-zinc-400">
                         {social.handle}
                       </span>
                     </a>
@@ -137,7 +146,7 @@ export function ContactSection() {
                 })}
               </div>
 
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-200/70 pt-4 text-xs text-zinc-500 dark:border-zinc-800/70 dark:text-zinc-400">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-200/70 pt-4 text-xs text-zinc-600 dark:border-zinc-800/70 dark:text-zinc-400">
                 <a
                   href={`tel:${profile.phone}`}
                   className="inline-flex items-center gap-1.5 font-mono transition hover:text-zinc-900 dark:hover:text-zinc-200"
@@ -153,10 +162,24 @@ export function ContactSection() {
             </SpotlightCard>
           </Reveal>
 
-          {/* Right column: Interactive Message Form */}
+          {/* Right column: Working Mailto Email Composer */}
           <Reveal delay={0.1} className="lg:col-span-7">
             <SpotlightCard>
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="mb-4">
+                <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-50">
+                  Compose an Email
+                </h3>
+                <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
+                  Fill out the details below to open your email app pre-addressed
+                  to{' '}
+                  <span className="font-mono font-medium text-zinc-800 dark:text-zinc-200">
+                    {profile.email}
+                  </span>
+                  .
+                </p>
+              </div>
+
+              <form onSubmit={handleComposeEmail} className="space-y-4">
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
                     <label
@@ -169,53 +192,39 @@ export function ContactSection() {
                       id="contact-name"
                       type="text"
                       required
-                      value={form.name}
+                      value={compose.name}
                       onChange={(e) =>
-                        setForm((prev) => ({ ...prev, name: e.target.value }))
+                        setCompose((prev) => ({
+                          ...prev,
+                          name: e.target.value,
+                        }))
                       }
-                      placeholder="Alex Rivera"
+                      placeholder="Your name"
                       className="h-11 w-full rounded-xl border border-zinc-200 bg-white px-3.5 text-sm text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-zinc-800 dark:bg-zinc-950/70 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-indigo-400"
                     />
                   </div>
                   <div>
                     <label
-                      htmlFor="contact-email"
+                      htmlFor="contact-subject"
                       className="mb-1.5 block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
                     >
-                      Email Address
+                      Subject
                     </label>
                     <input
-                      id="contact-email"
-                      type="email"
+                      id="contact-subject"
+                      type="text"
                       required
-                      value={form.email}
+                      value={compose.subject}
                       onChange={(e) =>
-                        setForm((prev) => ({ ...prev, email: e.target.value }))
+                        setCompose((prev) => ({
+                          ...prev,
+                          subject: e.target.value,
+                        }))
                       }
-                      placeholder="alex@company.com"
+                      placeholder="Internship Opportunity / Collaboration"
                       className="h-11 w-full rounded-xl border border-zinc-200 bg-white px-3.5 text-sm text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-zinc-800 dark:bg-zinc-950/70 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-indigo-400"
                     />
                   </div>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="contact-subject"
-                    className="mb-1.5 block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
-                  >
-                    Subject
-                  </label>
-                  <input
-                    id="contact-subject"
-                    type="text"
-                    required
-                    value={form.subject}
-                    onChange={(e) =>
-                      setForm((prev) => ({ ...prev, subject: e.target.value }))
-                    }
-                    placeholder="Software Engineer Opportunity / Project Collaboration"
-                    className="h-11 w-full rounded-xl border border-zinc-200 bg-white px-3.5 text-sm text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-zinc-800 dark:bg-zinc-950/70 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-indigo-400"
-                  />
                 </div>
 
                 <div>
@@ -227,43 +236,32 @@ export function ContactSection() {
                   </label>
                   <textarea
                     id="contact-message"
-                    rows={4}
+                    rows={5}
                     required
-                    value={form.message}
+                    value={compose.message}
                     onChange={(e) =>
-                      setForm((prev) => ({ ...prev, message: e.target.value }))
+                      setCompose((prev) => ({
+                        ...prev,
+                        message: e.target.value,
+                      }))
                     }
-                    placeholder="Tell me about the role, project scope, or timeline..."
+                    placeholder="Write your message here..."
                     className="w-full resize-none rounded-xl border border-zinc-200 bg-white p-3.5 text-sm text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-zinc-800 dark:bg-zinc-950/70 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-indigo-400"
                   />
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                  {submitted ? (
-                    <motion.p
-                      initial={{ opacity: 0, y: 4 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-600 dark:text-emerald-400"
-                    >
-                      <Sparkles className="h-4 w-4" />
-                      Message received! Thank you for reaching out.
-                    </motion.p>
-                  ) : (
-                    <span className="text-xs text-zinc-500 dark:text-zinc-400">
-                      Also reachable via{' '}
-                      <a
-                        href={`mailto:${profile.email}`}
-                        className="underline decoration-zinc-400 underline-offset-4 hover:text-zinc-900 dark:hover:text-zinc-200"
-                      >
-                        email client
-                      </a>
-                      .
-                    </span>
-                  )}
+                  <span className="text-xs text-zinc-600 dark:text-zinc-400">
+                    Opens your default email client via{' '}
+                    <code className="font-mono text-zinc-800 dark:text-zinc-200">
+                      mailto:
+                    </code>
+                    .
+                  </span>
 
                   <Button type="submit" variant="primary" size="md">
-                    Send Message
-                    <Send className="h-4 w-4" />
+                    Open Email App
+                    <ExternalLink className="h-4 w-4" />
                   </Button>
                 </div>
               </form>

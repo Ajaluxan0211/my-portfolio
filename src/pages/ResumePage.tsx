@@ -57,8 +57,8 @@ export function ResumePage({ onBackToPortfolio }: ResumePageProps) {
             <p className="mt-1.5 font-mono text-sm font-semibold text-emerald-600 print:text-emerald-700 dark:text-emerald-400">
               {profile.role}
             </p>
-            <p className="mt-1 text-xs text-zinc-500 print:text-zinc-600 dark:text-zinc-400">
-              3rd-Year Computing Undergraduate · Sabaragamuwa University of Sri Lanka
+            <p className="mt-1 text-xs text-zinc-600 print:text-zinc-600 dark:text-zinc-400">
+              Information Systems &amp; Software Engineering Undergraduate · Sabaragamuwa University of Sri Lanka
             </p>
           </div>
 

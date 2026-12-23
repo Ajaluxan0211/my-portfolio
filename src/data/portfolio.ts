@@ -5,6 +5,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
   { id: 'education', label: 'Education' },
+  { id: 'interests', label: 'Interests' },
   { id: 'resume', label: 'Resume' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -15,14 +16,14 @@ export const PORTFOLIO_DATA: PortfolioData = {
     fullName: 'T. Ajaluxan',
     firstName: 'Ajaluxan',
     role: 'Software Engineering Intern',
-    availability: '3rd-Year IT Undergraduate · Seeking Internship',
+    availability: 'Undergraduate · Seeking Software Engineering Internship',
     location: 'Jaffna, Sri Lanka',
     phone: '0773994039',
     timezone: 'UTC+5:30',
     email: 'ajaluxan.t@gmail.com',
     headline: 'Building responsive, user-focused web & mobile apps.',
     subheadline:
-      'Computing undergraduate at Sabaragamuwa University of Sri Lanka with hands-on experience in React, TypeScript, Node.js, and modern web tooling—ready to contribute to real-world engineering teams.',
+      'Undergraduate in Information Systems and Software Engineering at Sabaragamuwa University of Sri Lanka, focused on Software Engineering and Cyber Security.',
     socials: [
       {
         label: 'Email',
@@ -43,61 +44,45 @@ export const PORTFOLIO_DATA: PortfolioData = {
         handle: 'linkedin.com/in/ajaluxan-thavendrarajah',
       },
     ],
-    stats: [
-      { value: '3rd Year', label: 'B.Sc. Computing' },
-      { value: 'Merit', label: 'Higher Diploma' },
-      { value: '4+', label: 'Core Projects' },
-    ],
-    codeSnippet: {
-      filename: 'intern.profile.ts',
-      lines: [
-        'export const candidate = {',
-        '  name: "T. Ajaluxan",',
-        '  university: "Sabaragamuwa University of Sri Lanka",',
-        '  year: "3rd Year IT / Computing Undergraduate",',
-        '  stack: ["React", "TypeScript", "Node.js", "Tailwind"],',
-        '  seeking: "Software Engineering Internship",',
-        '} as const;',
-      ],
-    },
   },
   about: {
     eyebrow: 'About Me',
-    title: '3rd-year Computing undergraduate passionate about full-stack engineering.',
+    title:
+      'Undergraduate in Information Systems & Software Engineering building practical software.',
     paragraphs: [
-      'I am a Computing / Software Engineering undergraduate at Sabaragamuwa University of Sri Lanka (2024–2028) with a Higher Diploma in Computing and Software Engineering (Merit) from ICBT Campus / Cardiff Metropolitan University.',
-      'I have hands-on experience building responsive web and mobile applications using React.js, TypeScript, JavaScript, Tailwind CSS, Node.js, Express.js, MongoDB, and PostgreSQL. I enjoy collaborating in team-based Git workflows, learning new technologies quickly, and applying software engineering principles to practical user-focused products.',
+      'I am an undergraduate pursuing Information Systems and Software Engineering at Sabaragamuwa University of Sri Lanka (2024–2028), following a Higher Diploma in Computing and Software Engineering (Merit) from ICBT Campus / Cardiff Metropolitan University.',
+      'I enjoy developing responsive web and mobile applications using React.js, TypeScript, JavaScript, Tailwind CSS, Node.js, and Express.js. Alongside full-stack web development, I am actively building my foundation in Software Engineering best practices and Cyber Security.',
     ],
     pillars: [
       {
         title: 'Responsive Frontend Craft',
         description:
-          'Building clean, reusable React and TypeScript UI components styled with Tailwind CSS, HTML5, and modern CSS3.',
+          'Building reusable React and TypeScript UI components styled with Tailwind CSS, HTML5, and modern CSS3.',
         icon: 'layers',
       },
       {
         title: 'Full-Stack Foundations',
         description:
-          'Designing REST APIs with Node.js and Express.js, JWT authentication, and data modeling across MongoDB and PostgreSQL.',
+          'Developing REST APIs with Node.js and Express.js, JWT authentication, and relational/document databases.',
         icon: 'zap',
       },
       {
         title: 'Team & Git Collaboration',
         description:
-          'Experienced working on group projects using Git, GitHub, Postman, and structured component architecture.',
+          'Contributing to group and individual software projects using Git, GitHub, Postman, and structured workflows.',
         icon: 'sparkles',
       },
       {
-        title: 'Deployment & Tooling',
+        title: 'Security & Deployment Mindset',
         description:
-          'Familiar with Docker, Docker Compose, Nginx, Linux, VPS hosting, and fast Vite-based developer workflows.',
+          'Learning secure coding fundamentals, Linux server administration, Docker Compose, and Nginx deployment.',
         icon: 'shield',
       },
     ],
     quickFacts: [
-      { label: 'Current Status', value: '3rd-Year IT Student · Intern Seeker' },
       { label: 'University', value: 'Sabaragamuwa University (2024–2028)' },
-      { label: 'Core Stack', value: 'React · TypeScript · Node.js' },
+      { label: 'Field', value: 'Information Systems & Software Eng.' },
+      { label: 'Interests', value: 'Software Engineering · Cyber Security' },
       { label: 'Languages', value: 'English (Proficient) · Tamil (Native)' },
     ],
   },
@@ -105,54 +90,60 @@ export const PORTFOLIO_DATA: PortfolioData = {
     eyebrow: 'Technical Skills',
     title: 'Skills & technologies I work with.',
     subtitle:
-      'A practical foundation spanning modern frontend interfaces, backend APIs, databases, and Linux/Docker deployment tooling.',
+      'Hands-on tools and technologies across frontend interfaces, backend APIs, databases, and Linux/Docker environments.',
     categories: [
       {
         id: 'frontend',
         title: 'Frontend & Mobile',
-        description: 'Responsive UI components, cross-platform mobile apps, and modern styling.',
+        description:
+          'Responsive web interfaces, component architecture, and cross-platform mobile UI.',
         icon: 'code',
         skills: [
-          { name: 'React.js & Tailwind CSS', level: 90, tagline: 'Reusable UI & responsive layouts' },
-          { name: 'TypeScript & JavaScript', level: 88, tagline: 'Type-safe components & ES6+' },
-          { name: 'HTML5 & CSS3', level: 92, tagline: 'Semantic markup & Flexbox/Grid' },
-          { name: 'React Native & Expo', level: 78, tagline: 'Cross-platform mobile features' },
+          { name: 'React.js', tagline: 'Component architecture & state hooks' },
+          { name: 'TypeScript & JavaScript', tagline: 'Strict types & modern ES6+' },
+          { name: 'Tailwind CSS', tagline: 'Responsive grids & design tokens' },
+          { name: 'HTML5 & CSS3', tagline: 'Semantic markup & accessible layouts' },
+          { name: 'React Native & Expo', tagline: 'Cross-platform mobile apps' },
         ],
       },
       {
         id: 'backend',
         title: 'Backend & Languages',
-        description: 'RESTful server logic, authentication, and core programming languages.',
+        description:
+          'Server-side REST APIs, authentication, and core programming languages.',
         icon: 'server',
         skills: [
-          { name: 'Node.js & Express.js', level: 82, tagline: 'REST APIs & middleware' },
-          { name: 'JWT Authentication', level: 80, tagline: 'Token-based auth & route guards' },
-          { name: 'Python', level: 76, tagline: 'Problem solving & scripting' },
-          { name: 'SQL', level: 80, tagline: 'Relational queries & joins' },
+          { name: 'Node.js & Express.js', tagline: 'MVC REST APIs & middleware' },
+          { name: 'JWT Authentication', tagline: 'Protected routes & access control' },
+          { name: 'Python', tagline: 'Scripting & problem solving' },
+          { name: 'SQL', tagline: 'Queries, joins & schema design' },
         ],
       },
       {
         id: 'data',
         title: 'Databases & DevOps',
-        description: 'Database management and containerized hosting fundamentals.',
+        description:
+          'Data persistence layers and containerized hosting workflows.',
         icon: 'database',
         skills: [
-          { name: 'MongoDB & PostgreSQL', level: 82, tagline: 'NoSQL & relational storage' },
-          { name: 'Docker & Docker Compose', level: 76, tagline: 'Containerized local environments' },
-          { name: 'Nginx & Linux', level: 75, tagline: 'Reverse proxy & server basics' },
-          { name: 'VPS Hosting & Appwrite', level: 78, tagline: 'Cloud deployment & BaaS' },
+          { name: 'PostgreSQL & SQLite', tagline: 'Relational data modeling' },
+          { name: 'MongoDB', tagline: 'Document-oriented collections' },
+          { name: 'Docker & Docker Compose', tagline: 'Containerized dev & deployment' },
+          { name: 'Nginx, Linux & VPS', tagline: 'Reverse proxy & server setup' },
+          { name: 'Appwrite', tagline: 'Backend services for mobile apps' },
         ],
       },
       {
         id: 'tooling',
-        title: 'Tools & Soft Skills',
-        description: 'Everyday engineering workflow and team collaboration habits.',
+        title: 'Workflow & Collaboration',
+        description:
+          'Everyday engineering tools, API testing, and team practices.',
         icon: 'wrench',
         skills: [
-          { name: 'Git & GitHub', level: 88, tagline: 'Branching, PRs & group collaboration' },
-          { name: 'Vite, npm & VS Code', level: 90, tagline: 'Modern build & editor tooling' },
-          { name: 'Postman', level: 84, tagline: 'API testing & request debugging' },
-          { name: 'Teamwork & Quick Learning', level: 92, tagline: 'Adaptability & communication' },
+          { name: 'Git & GitHub', tagline: 'Version control & team PR workflows' },
+          { name: 'Vite & npm', tagline: 'Fast bundling & package tooling' },
+          { name: 'Postman', tagline: 'API endpoint testing & verification' },
+          { name: 'VS Code', tagline: 'Debugging & TypeScript tooling' },
         ],
       },
     ],
@@ -167,9 +158,11 @@ export const PORTFOLIO_DATA: PortfolioData = {
       'Express.js',
       'MongoDB',
       'PostgreSQL',
+      'SQLite',
       'Python',
       'SQL',
       'React Native',
+      'Expo',
       'Docker',
       'Nginx',
       'Git & GitHub',
@@ -179,95 +172,157 @@ export const PORTFOLIO_DATA: PortfolioData = {
   },
   projects: {
     eyebrow: 'Projects',
-    title: 'Selected academic & personal projects.',
+    title: 'Projects & hands-on engineering work.',
     subtitle:
-      'Hands-on web and mobile applications built individually and in team environments.',
+      'Academic, team, and personal projects—honestly reflecting completed work alongside ongoing initiatives.',
     items: [
       {
-        id: 'portfolio-website',
-        title: 'Portfolio Website',
-        subtitle: 'Personal Developer Portfolio & Printable Resume',
-        role: 'Frontend Developer',
-        category: 'Frontend',
+        id: 'ecommerce-aurexa',
+        title: 'E-Commerce (AUREXA)',
+        subtitle: 'Full-Stack Storefront & Admin Console Platform',
+        role: 'Full-Stack Developer',
+        status: 'Completed',
+        category: 'Full-Stack',
         description:
-          'Responsive personal portfolio website built to showcase technical skills, projects, education, and an interactive print-ready resume.',
+          'Full-stack e-commerce application structured with separate Customer Storefront and Protected Admin Console interfaces connected to a Node.js/Express MVC REST API and SQLite database.',
         longDescription:
-          'Developed a responsive personal portfolio website presenting technical skills, featured projects, academic background, and a dedicated print-to-PDF resume view built with reusable React and TypeScript components.',
+          'Built a full-stack e-commerce platform with dedicated customer shopping flows (catalog filtering, cart, checkout, order tracking, profile) and an admin console for product, category, order, customer, and sales management.',
         highlights: [
-          'Developed a responsive personal portfolio website to present technical skills, projects, and professional information.',
-          'Built reusable UI components using React and TypeScript with a modern styling system based on Tailwind CSS.',
-          'Configured a Vite-based development environment with strict TypeScript checking and modern frontend tooling.',
+          'Separated Customer Storefront UI and Protected Admin Console UI on top of a Node.js / Express MVC REST API.',
+          'Implemented product browsing, cart & promo codes, checkout flow, and 5-stage order tracking.',
+          'Built admin dashboards for product/category CRUD, order verification, customer support, and CSV report exports.',
         ],
-        techStack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
-        metrics: 'Responsive & Print-Ready',
+        techStack: [
+          'React',
+          'React Router',
+          'Tailwind CSS',
+          'Framer Motion',
+          'Node.js',
+          'Express',
+          'SQLite',
+        ],
         year: '2026',
         featured: true,
-        repoUrl: 'https://github.com/Ajaluxan0211',
+        repoUrl: 'https://github.com/Ajaluxan0211/E-Commerce',
         accentGradient: 'from-indigo-500/20 via-sky-500/10 to-transparent',
       },
       {
-        id: 'future-path',
-        title: 'Future Path – Visa & Overseas Consultancy Platform',
-        subtitle: 'Agency Web Platform for Study, Work & Tourism',
-        role: 'Developer',
-        category: 'Web App',
-        description:
-          'Concept web platform connecting prospective clients with overseas visa and consultancy services for study, work, and tourism.',
-        longDescription:
-          'Designed and developed a clean agency-style web platform to present international travel, study, work, and visa consultancy services in an approachable and structured layout.',
-        highlights: [
-          'Developed a website concept for connecting customers with overseas visa and consultancy services for study, work, and tourism.',
-          'Designed the platform to present foreign travel and visa-related services in a clear and accessible format for prospective customers.',
-          'Focused on creating a professional agency-style web experience for users exploring international opportunities.',
-        ],
-        techStack: ['HTML5', 'CSS3', 'JavaScript', 'Responsive UI'],
-        metrics: 'Multi-Service Agency UX',
-        year: '2025',
-        featured: true,
-        repoUrl: 'https://github.com/Ajaluxan0211',
-        accentGradient: 'from-cyan-500/20 via-teal-500/10 to-transparent',
-      },
-      {
-        id: 'food-delivery-app',
-        title: 'Food Delivery Application',
-        subtitle: 'Interactive Food Browsing & Ordering Interface',
+        id: 'lankavoyage',
+        title: 'LankaVoyage',
+        subtitle: 'Sri Lanka Travel Discovery Platform',
         role: 'Frontend Developer',
+        status: 'Completed',
         category: 'Frontend',
         description:
-          'Responsive food delivery frontend interface enabling users to browse menus, filter items, and manage orders cleanly.',
+          'Explore, Share, Plan — a Sri Lanka travel discovery frontend covering all 25 districts with interactive Leaflet maps, trip itinerary planning, and community travel stories.',
         longDescription:
-          'Built a component-driven food delivery web application in React.js focused on clean visual hierarchy, mobile-friendly browsing, and smooth ordering interactions.',
+          'Built a frontend travel discovery platform with React, TypeScript, Vite, and Tailwind CSS featuring district exploration, interactive Leaflet maps, local services, trip planning, and localStorage-backed favorites and demo accounts.',
         highlights: [
-          'Developed a food delivery web application with a responsive frontend interface for browsing and ordering food.',
-          'Applied React-based component development and responsive web design principles to organize the application UI.',
+          'Implemented searchable district guides with an interactive Leaflet map across Sri Lanka’s 25 districts.',
+          'Built trip itinerary planning, cost estimation, community story sharing, and accommodation/guide directories.',
+          'Persisted user favorites, saved itineraries, and demo session state cleanly using browser localStorage.',
         ],
-        techStack: ['React.js', 'JavaScript', 'HTML5', 'CSS3'],
-        metrics: 'Component-Based UI',
-        year: '2025',
-        repoUrl: 'https://github.com/Ajaluxan0211',
-        accentGradient: 'from-amber-500/20 via-orange-500/10 to-transparent',
+        techStack: [
+          'React',
+          'TypeScript',
+          'Vite',
+          'Tailwind CSS',
+          'Leaflet',
+          'Motion',
+        ],
+        year: '2026',
+        featured: true,
+        repoUrl: 'https://github.com/Ajaluxan0211/lankavoyage',
+        accentGradient: 'from-emerald-500/20 via-teal-500/10 to-transparent',
+      },
+      {
+        id: 'future-path',
+        title: 'Future_Path',
+        subtitle: 'Visa & Overseas Consultancy Platform',
+        role: 'Frontend Developer',
+        category: 'Frontend',
+        status: 'Completed',
+        description:
+          'Web platform designed to connect users with overseas visa and consultancy services across study, work, and international travel pathways.',
+        longDescription:
+          'Developed a React and Tailwind CSS web application presenting overseas consultancy, visa guidance, and travel pathways in a structured, approachable agency interface with multi-page routing.',
+        highlights: [
+          'Built multi-page navigation with React Router for study, work, and tourism visa services.',
+          'Designed clear, accessible service layouts with React, Tailwind CSS, and Recharts visualizations.',
+          'Focused on an approachable agency experience for prospective international applicants.',
+        ],
+        techStack: [
+          'React',
+          'JavaScript',
+          'React Router',
+          'Tailwind CSS',
+          'Recharts',
+          'Vite',
+        ],
+        year: '2026',
+        featured: true,
+        repoUrl: 'https://github.com/Ajaluxan0211/Future_Path',
+        accentGradient: 'from-cyan-500/20 via-sky-500/10 to-transparent',
       },
       {
         id: 'alertzone-mobile',
-        title: 'AlertZone – Mobile Alert Application',
-        subtitle: 'Cross-Platform Team Mobile App',
+        title: 'AlertZone',
+        subtitle: 'Cross-Platform Mobile Alert Application',
         role: 'Group Project Contributor',
+        status: 'Group Project',
         category: 'Mobile',
         description:
-          'Cross-platform mobile application developed collaboratively with a team to manage and deliver real-time alerts to users.',
+          'Cross-platform mobile application built collaboratively with a student team to manage and deliver user alerts using React Native, Expo, TypeScript, and Appwrite.',
         longDescription:
-          'Collaborated as part of a student engineering team to build AlertZone using React Native, Expo, TypeScript, and Appwrite backend services for alert delivery and user workflows.',
+          'Collaborated as part of a team to build AlertZone—a cross-platform mobile alert application powered by React Native, Expo, TypeScript, and Appwrite backend services.',
         highlights: [
-          'Collaborated as part of a team to develop a cross-platform mobile application for managing and delivering alerts to users.',
-          'Contributed to the development of mobile application features using React Native, Expo, and TypeScript.',
-          'Worked with Appwrite services to support application data and backend functionality.',
+          'Collaborated within a team workflow to develop a cross-platform mobile application for managing and delivering alerts.',
+          'Contributed mobile UI and feature modules using React Native, Expo, and TypeScript.',
+          'Integrated Appwrite backend services to support application data and alert workflows.',
         ],
         techStack: ['React Native', 'Expo', 'TypeScript', 'Appwrite'],
-        metrics: 'Team Collaboration Project',
         year: '2025',
-        featured: true,
-        repoUrl: 'https://github.com/Ajaluxan0211',
-        accentGradient: 'from-emerald-500/20 via-teal-500/10 to-transparent',
+        accentGradient: 'from-amber-500/20 via-orange-500/10 to-transparent',
+      },
+      {
+        id: 'community-project',
+        title: 'Community Project',
+        subtitle: 'University & Community Software Initiative',
+        role: 'Student Contributor',
+        status: 'In Progress',
+        category: 'In Progress',
+        description:
+          'Ongoing university-linked community initiative focused on applying software engineering practices to solve practical local community needs.',
+        longDescription:
+          'Currently in active development as part of undergraduate coursework and community collaboration. Repository and final feature set will be published once the milestone is complete.',
+        highlights: [
+          'Collaborating on requirements gathering and practical system design for community stakeholders.',
+          'Currently in progress—scoped carefully without premature deployment claims.',
+        ],
+        techStack: ['React', 'TypeScript', 'Node.js', 'Team Collaboration'],
+        year: '2026',
+        accentGradient: 'from-violet-500/20 via-indigo-500/10 to-transparent',
+      },
+      {
+        id: 'portfolio-website',
+        title: 'Personal Portfolio',
+        subtitle: 'Developer Portfolio & Print-Ready Resume',
+        role: 'Frontend Developer',
+        status: 'Completed',
+        category: 'Frontend',
+        description:
+          'Personal developer portfolio featuring a diagonal split hero, theme switching, project case-study modals, and a print-to-PDF resume view.',
+        longDescription:
+          'Designed and built this portfolio from scratch using React, TypeScript, Vite, Tailwind CSS v4, and Framer Motion with responsive layout testing and a printable CV page.',
+        highlights: [
+          'Built reusable UI components, spotlight cards, and accessible keyboard-friendly modals.',
+          'Implemented a dedicated Resume view formatted cleanly for browser print-to-PDF export.',
+          'Configured strict TypeScript checks, SEO metadata, and Vercel SPA routing.',
+        ],
+        techStack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Framer Motion'],
+        year: '2026',
+        repoUrl: 'https://github.com/Ajaluxan0211/my-portfolio',
+        accentGradient: 'from-sky-500/20 via-indigo-500/10 to-transparent',
       },
     ],
   },
@@ -275,28 +330,28 @@ export const PORTFOLIO_DATA: PortfolioData = {
     eyebrow: 'Education',
     title: 'Academic background & qualifications.',
     subtitle:
-      'Currently in my 3rd year studying Computing / Software Engineering and seeking a Software Engineering Internship.',
+      'Undergraduate in Information Systems and Software Engineering at Sabaragamuwa University of Sri Lanka.',
     items: [
       {
         id: 'sabaragamuwa-uni',
-        degree: 'Undergraduate – Computing / Software Engineering',
+        degree: 'Undergraduate – Information Systems & Software Engineering',
         institution: 'Sabaragamuwa University of Sri Lanka',
         location: 'Belihuloya, Sri Lanka',
         period: '2024 — 2028',
         gpaOrGrade: '3rd-Year Undergraduate · Seeking Internship',
         description:
-          'Pursuing an undergraduate degree in Computing / Software Engineering with a focus on web development, software engineering principles, databases, and collaborative team projects.',
+          'Pursuing an undergraduate degree in Information Systems and Software Engineering with a focus on software design, web technologies, databases, and collaborative engineering projects.',
         coursework: [
+          'Information Systems',
           'Software Engineering',
           'Web Application Development',
           'Database Management Systems',
           'Data Structures & Algorithms',
-          'Object-Oriented Programming',
-          'Computer Networks',
+          'Computer Networks & Security',
         ],
         achievements: [
-          'Collaborated on team software projects using Git, GitHub, and modern frontend/mobile frameworks.',
-          'Built practical full-stack and frontend projects alongside academic coursework.',
+          'Collaborated on group software projects using Git, GitHub, and modern frontend/mobile frameworks.',
+          'Applied classroom software engineering principles across real web and mobile applications.',
         ],
       },
       {
@@ -328,10 +383,46 @@ export const PORTFOLIO_DATA: PortfolioData = {
       },
     ],
   },
+  interests: {
+    eyebrow: 'Career Interests',
+    title: 'Areas I am actively growing toward.',
+    subtitle:
+      'Focused on building reliable software systems and understanding how to design, secure, and deploy them responsibly.',
+    items: [
+      {
+        id: 'software-engineering',
+        title: 'Software Engineering & Full-Stack Systems',
+        subtitle: 'Clean architecture, maintainable TypeScript, and end-to-end product delivery',
+        description:
+          'I enjoy designing modular frontend interfaces and structured backend APIs—bridging user experience with clean database schemas, predictable state management, and collaborative Git workflows.',
+        focusAreas: [
+          'React & TypeScript UI Architecture',
+          'REST APIs (Node.js / Express)',
+          'Relational & NoSQL Modeling',
+          'Clean Code & Component Testing',
+        ],
+        icon: 'code',
+      },
+      {
+        id: 'cyber-security',
+        title: 'Cyber Security & Secure Systems',
+        subtitle: 'Defensive engineering, application security, and Linux hardening basics',
+        description:
+          'Alongside software development, I am strongly interested in Cyber Security—learning how authentication, input validation, network protocols, and server configurations protect real-world applications.',
+        focusAreas: [
+          'Web App Security (OWASP Basics)',
+          'Authentication & JWT Best Practices',
+          'Linux & Nginx Server Fundamentals',
+          'Secure API Design & Access Control',
+        ],
+        icon: 'shield',
+      },
+    ],
+  },
   resume: {
     summary: [
-      'Computing undergraduate at Sabaragamuwa University of Sri Lanka with hands-on experience developing responsive web applications using React.js, JavaScript, TypeScript, HTML, CSS, and Tailwind CSS. Built frontend projects including social media, hotel booking, food delivery, visa consultancy, and personal portfolio applications.',
-      'Interested in software engineering, full-stack development, and building practical user-focused applications. Experienced in collaborating on group projects and contributing to team-based software development using Git and GitHub, with a strong interest in learning new technologies and solving real-world engineering problems.',
+      'Information Systems and Software Engineering undergraduate at Sabaragamuwa University of Sri Lanka with hands-on experience developing responsive web applications using React.js, JavaScript, TypeScript, HTML, CSS, and Tailwind CSS. Built full-stack and frontend projects including E-Commerce, LankaVoyage, Future_Path, food delivery, and portfolio applications.',
+      'Interested in Software Engineering and Cyber Security, with experience collaborating on group projects using Git and GitHub and a strong commitment to building reliable, secure, user-focused applications.',
     ],
     skillGroups: [
       {
@@ -344,7 +435,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       },
       {
         label: 'Databases',
-        items: ['MongoDB', 'PostgreSQL'],
+        items: ['MongoDB', 'PostgreSQL', 'SQLite'],
       },
       {
         label: 'Languages',
@@ -377,7 +468,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     eyebrow: 'Get In Touch',
     title: "Let's connect for internship & engineering opportunities.",
     subtitle:
-      'Currently looking for a Software Engineering Internship where I can contribute to real-world products, learn from experienced engineers, and grow rapidly.',
+      'Currently seeking a Software Engineering Internship where I can contribute to real-world software, sharpen my engineering and security skills, and learn from experienced teams.',
     responseTime: 'Typically replies within 24 hours',
   },
 };

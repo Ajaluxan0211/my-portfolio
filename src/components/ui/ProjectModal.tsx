@@ -58,7 +58,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 <div className="mb-2 flex flex-wrap items-center gap-2">
                   <Badge variant="accent">{project.category}</Badge>
                   <Badge variant="outline">{project.year}</Badge>
-                  <Badge>{project.metrics}</Badge>
+                  <Badge>{project.status}</Badge>
                 </div>
                 <h3
                   id="project-modal-title"

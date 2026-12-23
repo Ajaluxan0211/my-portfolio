@@ -51,7 +51,7 @@ export function Navbar({
         {/* Desktop navigation */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-1 md:flex"
+          className="hidden items-center gap-0.5 md:flex lg:gap-1"
         >
           {NAV_ITEMS.map((item) => {
             const isActive =
@@ -65,7 +65,7 @@ export function Navbar({
                 href={item.id === 'resume' ? '#resume' : `#${item.id}`}
                 onClick={(e) => handleLinkClick(e, item.id)}
                 className={cn(
-                  'relative rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
+                  'relative whitespace-nowrap rounded-lg px-2.5 py-2 text-xs font-medium transition-colors lg:px-3.5 lg:text-sm',
                   isActive
                     ? 'text-zinc-900 dark:text-zinc-50'
                     : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'

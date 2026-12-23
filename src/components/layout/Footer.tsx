@@ -37,9 +37,9 @@ export function Footer({ onNavigate }: FooterProps) {
             </a>
 
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-              3rd-Year Computing undergraduate at Sabaragamuwa University of Sri
-              Lanka, crafting responsive React, TypeScript, and full-stack web
-              applications.
+              Information Systems &amp; Software Engineering undergraduate at
+              Sabaragamuwa University of Sri Lanka, focused on Software
+              Engineering and Cyber Security.
             </p>
 
             <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-700 dark:border-emerald-400/25 dark:bg-emerald-400/10 dark:text-emerald-300">
@@ -137,7 +137,7 @@ export function Footer({ onNavigate }: FooterProps) {
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <span className="text-xs text-zinc-500 dark:text-zinc-500">
+            <span className="text-xs text-zinc-600 dark:text-zinc-400">
               Built with React, TypeScript &amp; Tailwind CSS
             </span>
             <a
